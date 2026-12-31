@@ -58,7 +58,24 @@
     .secure-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
     .secure-note svg { width: 16px; height: 16px; color: #43a787; }
 
-    main { width: min(1100px, calc(100% - 36px)); margin: 44px auto 72px; }
+    .app-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; max-width: 1500px; margin: 0 auto; padding: 32px clamp(18px, 4vw, 56px) 60px; align-items: start; }
+    .sidebar { position: sticky; top: 24px; padding: 18px 12px; background: #fff; border: 1px solid #e8edf3; border-radius: 16px; box-shadow: var(--shadow); }
+    .sidebar-label { margin: 2px 10px 12px; color: #99a3b1; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 5px; }
+    .nav-link { display: flex; min-height: 46px; align-items: center; gap: 12px; padding: 0 11px; color: #68778b; border-radius: 10px; text-decoration: none; font-size: 12px; font-weight: 650; transition: background .15s, color .15s; }
+    .nav-link:hover { color: var(--gold-dark); background: #fcf8ed; }
+    .nav-link.active { color: #795b1e; background: #fbf3df; }
+    .nav-link:focus-visible { outline: 3px solid #e8cf90; outline-offset: 2px; }
+    .nav-link svg { width: 19px; height: 19px; flex: 0 0 auto; }
+    main { min-width: 0; width: 100%; margin: 0; }
+    .dashboard-section { margin-bottom: 25px; padding: 25px 27px; color: #fff; border-radius: 17px; background: linear-gradient(115deg, #9c6c12, #c99a38 72%, #d7b45d); box-shadow: 0 14px 30px rgb(156 108 18 / 15%); }
+    .dashboard-section .eyebrow { color: #f7e9c6; }
+    .dashboard-section h2 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+    .dashboard-section p { margin: 7px 0 0; color: rgb(255 255 255 / 82%); font-size: 12px; }
+    .dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 21px; }
+    .dashboard-stat { padding: 13px 15px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 11px; background: rgb(255 255 255 / 12%); }
+    .dashboard-stat span { display: block; color: rgb(255 255 255 / 78%); font-size: 10px; }
+    .dashboard-stat strong { display: block; margin-top: 5px; font-size: 20px; }
     .intro { margin-bottom: 25px; }
     .eyebrow { margin: 0 0 10px; color: var(--gold-dark); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(27px, 4vw, 36px); letter-spacing: -1.3px; line-height: 1.2; }
@@ -123,6 +140,11 @@
     .submit-button:hover { background: var(--gold-dark); transform: translateY(-1px); }
     .submit-button:focus-visible { outline: 3px solid #e8cf90; outline-offset: 3px; }
     .submit-button svg { width: 17px; height: 17px; }
+    .action-buttons { display: flex; align-items: center; gap: 10px; }
+    .dashboard-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; color: #795b1e; border: 1px solid #ead8aa; border-radius: 9px; background: #fffaf0; text-decoration: none; font-size: 13px; font-weight: 700; transition: background .15s, border-color .15s; }
+    .dashboard-button:hover { border-color: #d7b25c; background: #fbf3df; }
+    .dashboard-button:focus-visible { outline: 3px solid #e8cf90; outline-offset: 3px; }
+    .dashboard-button svg { width: 17px; height: 17px; }
     .notice { display: none; margin: 0 30px 24px; padding: 12px 14px; color: #216b54; border: 1px solid #c7eadc; border-radius: 9px; background: #effaf5; font-size: 13px; }
     .notice.visible { display: block; }
     .data-section { margin-top: 26px; padding: 25px 27px 27px; background: #fff; border: 1px solid #e8edf3; border-radius: 16px; box-shadow: var(--shadow); }
@@ -138,20 +160,42 @@
     td { color: #34445c; }
     .empty-row td { padding: 22px 13px; color: #8a97a8; text-align: center; white-space: normal; }
     .clinic-name { color: #795b1e; font-weight: 700; }
+    .pharmacy-message { display: flex; align-items: flex-start; gap: 14px; padding: 17px; border: 1px solid #f0e5c8; border-radius: 11px; background: #fffcf5; }
+    .pharmacy-message svg { width: 24px; height: 24px; flex: 0 0 auto; color: var(--gold-dark); }
+    .pharmacy-message strong { display: block; font-size: 13px; }
+    .pharmacy-message p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px 44px; }
+      .sidebar { position: static; padding: 12px; }
+      .sidebar-label { display: none; }
+      .side-nav { display: flex; overflow-x: auto; gap: 6px; }
+      .nav-link { min-width: max-content; }
+      main { width: 100%; }
+    }
 
     @media (max-width: 600px) {
       .topbar { height: 66px; padding-inline: 18px; }
       .secure-note { font-size: 0; }
       .secure-note svg { width: 19px; height: 19px; }
-      main { width: min(100% - 24px, 520px); margin-top: 30px; }
+      .app-shell { padding: 14px 12px 36px; }
+      .nav-link { min-height: 42px; gap: 8px; padding-inline: 9px; font-size: 11px; }
+      .nav-link svg { width: 17px; height: 17px; }
+      .dashboard-section { padding: 21px 18px; }
+      .dashboard-stats { gap: 8px; }
+      .dashboard-stat { padding: 11px 9px; }
+      .dashboard-stat span { font-size: 9px; }
+      .dashboard-stat strong { font-size: 17px; }
       .form-heading { padding: 20px 19px 18px; }
       form { padding: 22px 19px 22px; }
       .field-grid { grid-template-columns: 1fr; gap: 16px; }
       .field.full { grid-column: auto; }
       .divider { margin: 22px 0; }
       .actions { align-items: stretch; flex-direction: column-reverse; }
-      .submit-button { width: 100%; }
+      .action-buttons { display: grid; grid-template-columns: 1fr 1.4fr; }
+      .action-buttons > * { width: 100%; }
       .notice { margin-inline: 19px; }
+      .data-section { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -169,7 +213,43 @@
     </div>
   </header>
 
-  <main>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <p class="sidebar-label">Menu utama</p>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#patients-title">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.8V8h4M9 12h6m-6 3.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 10v4m-2-2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Rekam Medis</span>
+        </a>
+        <a class="nav-link" href="#patient-form">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20v-1.2A5.3 5.3 0 0 1 8.8 13h.4a5.3 5.3 0 0 1 5.3 5.3V20m4-10v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Pendaftaran</span>
+        </a>
+        <a class="nav-link" href="#clinics-title">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 20.5h17M5 20V8l7-4 7 4v12.5M9 20v-5h6v5M9 9.5h.01M15 9.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.5v4m-2-2h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Rawat Jalan</span>
+        </a>
+        <a class="nav-link" href="#pharmacy">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8.2 4.5 11.3 11.3a3.5 3.5 0 0 1-5 5L3.2 9.5a3.5 3.5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.2 4.5-5 5m9.2 1.8-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m15.4 15.2 2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Apotek</span>
+        </a>
+      </nav>
+    </aside>
+    <main>
+    <section class="dashboard-section" id="dashboard" aria-labelledby="dashboard-title">
+      <p class="eyebrow">Ringkasan klinik</p>
+      <h2 id="dashboard-title">Dashboard</h2>
+      <p>Ringkasan data pendaftaran dan layanan klinik.</p>
+      <div class="dashboard-stats">
+        <div class="dashboard-stat"><span>Total Pasien Terdaftar</span><strong id="dashboard-patient-count">0</strong></div>
+        <div class="dashboard-stat"><span>Poliklinik Tersedia</span><strong>5</strong></div>
+        <div class="dashboard-stat"><span>Status Layanan</span><strong>Aktif</strong></div>
+      </div>
+    </section>
     <div class="intro">
       <p class="eyebrow">Pendaftaran pasien</p>
       <h1>Data Pasien</h1>
@@ -258,10 +338,16 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             Informasi pasien dijaga kerahasiaannya.
           </div>
-          <button class="submit-button" type="submit">
-            Simpan Data Pasien
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <div class="action-buttons">
+            <a class="dashboard-button" href="#dashboard">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              Dashboard
+            </a>
+            <button class="submit-button" type="submit">
+              Simpan Data Pasien
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
       </form>
       <div class="notice" id="success-notice" role="status" aria-live="polite"></div>
@@ -323,7 +409,20 @@
         </table>
       </div>
     </section>
+    <section class="data-section" id="pharmacy" aria-labelledby="pharmacy-title">
+      <div class="data-heading">
+        <div>
+          <h2 id="pharmacy-title">Apotek</h2>
+          <p>Informasi layanan farmasi klinik.</p>
+        </div>
+      </div>
+      <div class="pharmacy-message">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8.2 4.5 11.3 11.3a3.5 3.5 0 0 1-5 5L3.2 9.5a3.5 3.5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.2 4.5-5 5m9.2 1.8-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div><strong>Layanan Apotek</strong><p>Menu apotek siap digunakan sebagai pintasan ke layanan farmasi. Pengelolaan resep dan persediaan obat belum terhubung pada halaman ini.</p></div>
+      </div>
+    </section>
   </main>
+  </div>
 
   <script>
     const birthDateInput = document.querySelector("#birth-date");
@@ -333,6 +432,8 @@
     const notice = document.querySelector("#success-notice");
     const patientRows = document.querySelector("#patient-rows");
     const patientCount = document.querySelector("#patient-count");
+    const dashboardPatientCount = document.querySelector("#dashboard-patient-count");
+    const navLinks = document.querySelectorAll(".nav-link");
 
     const today = new Date();
     const localToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -413,10 +514,21 @@
       patientRows.append(row);
       const total = patientRows.querySelectorAll("tr").length;
       patientCount.textContent = `${total} pasien`;
+      dashboardPatientCount.textContent = total;
     }
 
     birthDateInput.addEventListener("input", updateAge);
     birthDateInput.addEventListener("change", updateAge);
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.forEach((item) => {
+          item.classList.remove("active");
+          item.removeAttribute("aria-current");
+        });
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      });
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       updateAge();
